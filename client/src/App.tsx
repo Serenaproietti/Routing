@@ -13,24 +13,32 @@ import Sedi from "@/pages/sedi";
 import Personali from "@/pages/personali";
 import Turni from "@/pages/turni";
 import Impostazioni from "@/pages/impostazioni";
+import RitaDeck from "@/pages/rita-deck";
 
 function Router() {
   return (
-    <Layout>
-      <Switch>
-        <Route path="/" component={Dashboard} />
-        <Route path="/dashboard" component={Dashboard} />
-        <Route path="/calendario" component={Calendario} />
-        <Route path="/percorsi" component={Percorsi} />
-        <Route path="/spedizioni" component={Spedizioni} />
-        <Route path="/flotte" component={Flotte} />
-        <Route path="/sedi" component={Sedi} />
-        <Route path="/personali" component={Personali} />
-        <Route path="/turni" component={Turni} />
-        <Route path="/impostazioni" component={Impostazioni} />
-        <Route component={NotFound} />
-      </Switch>
-    </Layout>
+    <Switch>
+      <Route path="/rita" component={RitaDeck} />
+      <Route>
+        {() => (
+          <Layout>
+            <Switch>
+              <Route path="/" component={Dashboard} />
+              <Route path="/dashboard" component={Dashboard} />
+              <Route path="/calendario" component={Calendario} />
+              <Route path="/percorsi" component={Percorsi} />
+              <Route path="/spedizioni" component={Spedizioni} />
+              <Route path="/flotte" component={Flotte} />
+              <Route path="/sedi" component={Sedi} />
+              <Route path="/personali" component={Personali} />
+              <Route path="/turni" component={Turni} />
+              <Route path="/impostazioni" component={Impostazioni} />
+              <Route component={NotFound} />
+            </Switch>
+          </Layout>
+        )}
+      </Route>
+    </Switch>
   );
 }
 
